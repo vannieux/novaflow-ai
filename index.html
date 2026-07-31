@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NovaFlow AI - Automate Everything. Scale Anything. Build intelligent workflows powered by AI.">
+    <title>NovaFlow AI | Intelligent Workflow Automation</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nova: {
+                            black: '#050505',
+                            dark: '#0a0a0a',
+                            gray: '#171717',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            primary: '#4F46E5', // Indigo
+                            secondary: '#06B6D4', // Cyan
+                            accent: '#8B5CF6', // Violet
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #4F46E533 0deg, #06B6D433 180deg, #8B5CF633 360deg)',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-nova-black text-slate-300 font-sans antialiased overflow-x-hidden selection:bg-nova-primary selection:text-white">
+
+    <!-- Custom Cursor Glow -->
+    <div id="cursor-glow" class="fixed pointer-events-none z-0 w-[600px] h-[600px] rounded-full bg-nova-primary/10 blur-[100px] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 opacity-0"></div>
+
+    <!-- Background Animated Mesh -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-nova-accent/20 blur-[120px] mix-blend-screen animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[40%] h-[40%] rounded-full bg-nova-secondary/20 blur-[120px] mix-blend-screen animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[50%] h-[50%] rounded-full bg-nova-primary/20 blur-[120px] mix-blend-screen animate-blob animation-delay-4000"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDIiLz4KPC9zdmc+')] opacity-20"></div>
+    </div>
+
+    <!-- Floating Particles Container -->
+    <div id="particles" class="fixed inset-0 z-[-1] pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group z-50">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-nova-secondary to-nova-primary flex items-center justify-center p-0.5">
+                    <div class="w-full h-full bg-nova-black rounded-md flex items-center justify-center group-hover:bg-transparent transition-colors duration-300">
+                        <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    </div>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-white">NovaFlow</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#dashboard" class="hover:text-white transition-colors">Platform</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+                <a href="#" class="hover:text-white transition-colors">Blog</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <a href="#" class="text-slate-400 hover:text-white transition-colors">Log in</a>
+                <a href="#" class="relative inline-flex h-10 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-nova-primary focus:ring-offset-2 focus:ring-offset-nova-black">
+                    <span class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"></span>
+                    <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-nova-black px-6 py-1 text-sm font-medium text-white backdrop-blur-3xl hover:bg-nova-gray transition-colors">
+                        Get Started
+                    </span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden z-50 text-slate-400 hover:text-white p-2" aria-label="Toggle Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-nova-black/95 backdrop-blur-xl z-40 hidden flex-col items-center justify-center space-y-8 text-lg font-medium opacity-0 transition-opacity duration-300">
+            <a href="#features" class="mobile-link text-slate-300 hover:text-white">Features</a>
+            <a href="#dashboard" class="mobile-link text-slate-300 hover:text-white">Platform</a>
+            <a href="#pricing" class="mobile-link text-slate-300 hover:text-white">Pricing</a>
+            <a href="#faq" class="mobile-link text-slate-300 hover:text-white">FAQ</a>
+            <a href="#" class="mobile-link mt-4 px-8 py-3 bg-white text-nova-black rounded-full font-semibold">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center reveal">
+            
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-nova-border text-xs font-medium text-nova-secondary mb-8 hover:bg-white/10 transition-colors cursor-pointer">
+                <span class="flex h-2 w-2 rounded-full bg-nova-secondary animate-pulse"></span>
+                NovaFlow AI 2.0 is now live
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-white mb-6 leading-[1.1]">
+                Automate Everything. <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-nova-secondary via-nova-primary to-nova-accent">Scale Anything.</span>
+            </h1>
+            
+            <p class="mt-6 text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                Build intelligent workflows powered by AI to eliminate repetitive work, connect your tools, and grow your business faster than ever before.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#" class="w-full sm:w-auto px-8 py-4 bg-white text-nova-black rounded-full font-semibold hover:bg-slate-200 transition-colors shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                    Start Free Trial
+                </a>
+                <a href="#" class="w-full sm:w-auto px-8 py-4 glass text-white rounded-full font-medium hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+                    Book a Demo
+                </a>
+            </div>
+        </div>
+
+        <!-- Abstract Dashboard Mockup -->
+        <div class="max-w-6xl mx-auto px-6 mt-20 relative z-10 reveal delay-200">
+            <div class="relative rounded-2xl bg-nova-gray/50 border border-nova-border backdrop-blur-xl shadow-2xl overflow-hidden glass-card">
+                <!-- Mac Window Controls -->
+                <div class="h-12 border-b border-nova-border flex items-center px-4 gap-2 bg-white/5">
+                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                    <div class="ml-4 px-3 py-1 bg-black/50 rounded-md text-xs text-slate-500 font-mono flex items-center gap-2">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        app.novaflow.ai
+                    </div>
+                </div>
+                <!-- Mockup Content -->
+                <div class="flex h-[400px] md:h-[600px]">
+                    <!-- Sidebar -->
+                    <div class="w-64 border-r border-nova-border p-4 hidden md:block bg-black/20">
+                        <div class="space-y-4">
+                            <div class="h-8 w-3/4 bg-white/5 rounded"></div>
+                            <div class="space-y-2 mt-8">
+                                <div class="h-6 w-full bg-nova-primary/20 rounded flex items-center px-2 border border-nova-primary/30">
+                                    <div class="w-3 h-3 rounded bg-nova-primary mr-2"></div>
+                                    <div class="h-2 w-20 bg-nova-primary/50 rounded"></div>
+                                </div>
+                                <div class="h-6 w-5/6 bg-white/5 rounded"></div>
+                                <div class="h-6 w-full bg-white/5 rounded"></div>
+                                <div class="h-6 w-4/6 bg-white/5 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Main Area -->
+                    <div class="flex-1 p-6 lg:p-10 relative overflow-hidden">
+                        <!-- Node Graph Abstract -->
+                        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.15)_0,transparent_100%)]"></div>
+                        <div class="flex flex-col items-center justify-center h-full gap-8 relative z-10">
+                            <div class="px-6 py-4 rounded-xl bg-white/5 border border-nova-border shadow-lg flex items-center gap-4 animate-float">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="h-3 w-24 bg-white/40 rounded mb-2"></div>
+                                    <div class="h-2 w-32 bg-white/20 rounded"></div>
+                                </div>
+                            </div>
+                            <!-- Connector -->
+                            <div class="w-0.5 h-12 bg-gradient-to-b from-nova-border to-nova-primary relative">
+                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-nova-primary shadow-[0_0_10px_#4F46E5]"></div>
+                            </div>
+                            <div class="px-6 py-4 rounded-xl bg-nova-primary/10 border border-nova-primary/30 shadow-[0_0_30px_rgba(79,70,229,0.1)] flex items-center gap-4 animate-float animation-delay-2000">
+                                <div class="w-10 h-10 rounded-lg bg-nova-primary/20 flex items-center justify-center text-nova-primary">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </div>
+                                <div>
+                                    <div class="h-3 w-28 bg-nova-primary/60 rounded mb-2"></div>
+                                    <div class="h-2 w-40 bg-nova-primary/30 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fade bottom of hero -->
+            <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-nova-black to-transparent z-20 pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- Trusted By Marquee -->
+    <section class="py-10 border-y border-nova-border bg-black/20 relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-6">
+            <p class="text-center text-xs font-semibold tracking-widest text-slate-500 uppercase">Trusted by innovative teams worldwide</p>
+        </div>
+        <div class="relative w-full flex overflow-hidden mask-edges">
+            <div class="flex whitespace-nowrap animate-marquee items-center">
+                <!-- Logos (Simple text styles for realistic startup vibe without external SVGs) -->
+                <span class="mx-12 text-2xl font-bold text-slate-600 font-sans tracking-tight">Microsoft</span>
+                <span class="mx-12 text-2xl font-bold text-slate-600 font-serif">Notion</span>
+                <span class="mx-12 text-2xl font-black text-slate-600 tracking-tighter">slack</span>
+                <span class="mx-12 text-2xl font-bold text-slate-600 flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-slate-600"></div> Spotify
+                </span>
+                <span class="mx-12 text-2xl font-bold text-slate-600 font-mono">GitHub</span>
+                
+                <!-- Repeat for infinite scroll -->
+                <span class="mx-12 text-2xl font-bold text-slate-600 font-sans tracking-tight">Microsoft</span>
+                <span class="mx-12 text-2xl font-bold text-slate-600 font-serif">Notion</span>
+                <span class="mx-12 text-2xl font-black text-slate-600 tracking-tighter">slack</span>
+                <span class="mx-12 text-2xl font-bold text-slate-600 flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-slate-600"></div> Spotify
+                </span>
+                <span class="mx-12 text-2xl font-bold text-slate-600 font-mono">GitHub</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Grid -->
+    <section id="features" class="py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-6">A completely new way to <span class="text-transparent bg-clip-text bg-gradient-to-r from-nova-secondary to-nova-primary">build software</span>.</h2>
+                <p class="text-slate-400 text-lg">Everything you need to map, automate, and analyze your business processes without writing a single line of code.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-2xl reveal hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-white/5 border border-nova-border flex items-center justify-center mb-6 text-nova-secondary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">AI Agents</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Deploy autonomous agents that read emails, classify data, and execute tasks based on natural language instructions.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-100 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-white/5 border border-nova-border flex items-center justify-center mb-6 text-nova-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Workflow Builder</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Visual drag-and-drop canvas. Connect logic nodes, set conditions, and orchestrate complex branching paths visually.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-200 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-white/5 border border-nova-border flex items-center justify-center mb-6 text-nova-accent">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Analytics Dashboard</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Real-time insights into workflow performance. Identify bottlenecks, track execution times, and measure ROI instantly.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card p-8 rounded-2xl reveal hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-white/5 border border-nova-border flex items-center justify-center mb-6 text-green-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">API Integration</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Connect to 500+ apps out of the box. Use our secure webhook endpoints to trigger workflows from your custom codebase.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-100 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-white/5 border border-nova-border flex items-center justify-center mb-6 text-orange-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Knowledge Base</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Upload PDFs, Notion docs, and URLs. Your AI agents will read and use your company's proprietary data to make decisions.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-200 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-white/5 border border-nova-border flex items-center justify-center mb-6 text-pink-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Team Collaboration</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Multiplayer editing built-in. Share workflows, set granular permissions, and review audit logs for enterprise security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Animated Counters -->
+    <section class="py-20 border-y border-nova-border bg-black/40 relative z-10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-nova-border/50">
+                <div class="reveal">
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center"><span class="counter" data-target="50">0</span>M+</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-wider">Tasks Automated</div>
+                </div>
+                <div class="reveal delay-100">
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center"><span class="counter" data-target="99">0</span>.9%</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-wider">Uptime SLA</div>
+                </div>
+                <div class="reveal delay-200">
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center"><span class="counter" data-target="10">0</span>k+</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-wider">Active Teams</div>
+                </div>
+                <div class="reveal delay-300">
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center"><span class="counter" data-target="500">0</span>+</div>
+                    <div class="text-sm text-slate-400 uppercase tracking-wider">Integrations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Dashboard Concept Section -->
+    <section id="dashboard" class="py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-6">Designed for speed. <br>Built for scale.</h2>
+                    <p class="text-slate-400 text-lg mb-8">Navigate through complex data effortlessly. The NovaFlow command menu lets you jump between workspaces, trigger manual runs, and search logs in milliseconds.</p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-nova-primary/20 flex-shrink-0 flex items-center justify-center text-nova-primary">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">Keyboard First</h4>
+                                <p class="text-sm text-slate-400">Press Cmd+K to access everything. Never take your hands off the keyboard.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-nova-secondary/20 flex-shrink-0 flex items-center justify-center text-nova-secondary">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">Version Control</h4>
+                                <p class="text-sm text-slate-400">Every change is tracked. Roll back to previous workflow versions instantly.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="lg:w-1/2 w-full reveal delay-200">
+                    <!-- Command Menu Mockup -->
+                    <div class="glass-card rounded-2xl overflow-hidden border border-nova-border shadow-2xl relative">
+                        <div class="p-4 border-b border-nova-border flex items-center gap-3">
+                            <svg class="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <input type="text" placeholder="Type a command or search..." class="bg-transparent border-none outline-none text-white w-full font-medium placeholder-slate-500" disabled>
+                            <div class="px-2 py-1 rounded bg-white/10 text-xs text-slate-400 font-mono">⌘K</div>
+                        </div>
+                        <div class="p-2 space-y-1">
+                            <div class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">Suggestions</div>
+                            <div class="px-3 py-3 rounded-lg bg-nova-primary/20 border border-nova-primary/30 flex items-center justify-between cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-4 h-4 text-nova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                                    <span class="text-white text-sm font-medium">Create New Workflow</span>
+                                </div>
+                                <span class="text-xs text-nova-primary font-mono">↵</span>
+                            </div>
+                            <div class="px-3 py-3 rounded-lg hover:bg-white/5 transition-colors flex items-center gap-3 cursor-pointer">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                <span class="text-slate-300 text-sm font-medium">View Analytics Dashboard</span>
+                            </div>
+                            <div class="px-3 py-3 rounded-lg hover:bg-white/5 transition-colors flex items-center gap-3 cursor-pointer">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <span class="text-slate-300 text-sm font-medium">Workspace Settings</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative glow behind -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-nova-primary/20 blur-[100px] z-[-1] rounded-full pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-32 relative z-10 border-t border-nova-border bg-nova-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">Loved by engineering teams.</h2>
+                <p class="text-slate-400 text-lg">Don't just take our word for it.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-2xl reveal hover:-translate-y-1 transition-transform">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"NovaFlow replaced three different automation tools we were paying for. The AI agents handle our customer support triage natively, saving us over 40 hours a week."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">JD</div>
+                        <div>
+                            <div class="text-white text-sm font-semibold">Jane Doe</div>
+                            <div class="text-slate-500 text-xs">CTO at TechStart</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 rounded-2xl reveal delay-100 hover:-translate-y-1 transition-transform">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"The cleanest UI I've ever seen in a B2B product. Being able to hit Cmd+K to navigate my entire company's workflow architecture feels like a superpower."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold text-sm">MR</div>
+                        <div>
+                            <div class="text-white text-sm font-semibold">Mark Rivers</div>
+                            <div class="text-slate-500 text-xs">Lead Engineer, FinTech Co</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl reveal delay-200 hover:-translate-y-1 transition-transform">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">"Implementation took less than an hour. The native GitHub and Slack integrations allowed us to build an automated QA pipeline without writing a single script."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-pink-500 flex items-center justify-center text-white font-bold text-sm">SL</div>
+                        <div>
+                            <div class="text-white text-sm font-semibold">Sarah Lee</div>
+                            <div class="text-slate-500 text-xs">Product Ops, ScaleInc</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-32 relative z-10">
+        <div class="absolute top-0 inset-x-0 h-px w-full bg-gradient-to-r from-transparent via-nova-border to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">Simple, transparent pricing.</h2>
+                <p class="text-slate-400 text-lg">Start for free, upgrade when you need more power.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto items-center">
+                
+                <!-- Starter -->
+                <div class="glass-card p-8 rounded-3xl reveal border border-nova-border">
+                    <h3 class="text-xl font-semibold text-white mb-2">Starter</h3>
+                    <p class="text-slate-400 text-sm mb-6">For individuals and small projects.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$0</span>
+                        <span class="text-slate-500">/mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <svg class="w-5 h-5 text-nova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Up to 5 workflows
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <svg class="w-5 h-5 text-nova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> 1,000 runs per month
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <svg class="w-5 h-5 text-nova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Basic integrations
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full py-3 rounded-full bg-white/5 hover:bg-white/10 text-white font-medium text-center transition-colors border border-nova-border">Start Free</a>
+                </div>
+
+                <!-- Pro (Highlighted) -->
+                <div class="relative p-8 rounded-3xl reveal delay-100 bg-nova-gray/80 border border-nova-primary/50 shadow-[0_0_40px_rgba(79,70,229,0.2)] md:-translate-y-4 overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-nova-secondary via-nova-primary to-nova-accent"></div>
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-nova-primary/30 blur-3xl rounded-full"></div>
+                    
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl font-semibold text-white">Pro</h3>
+                        <span class="px-3 py-1 text-xs font-semibold text-nova-primary bg-nova-primary/10 rounded-full border border-nova-primary/20">Most Popular</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-6">For growing teams and businesses.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">$49</span>
+                        <span class="text-slate-500">/mo per user</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-white">
+                            <svg class="w-5 h-5 text-nova-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Unlimited workflows
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-white">
+                            <svg class="w-5 h-5 text-nova-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> 50,000 runs per month
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-white">
+                            <svg class="w-5 h-5 text-nova-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> AI Agent deployment
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-white">
+                            <svg class="w-5 h-5 text-nova-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Premium support
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full py-3 rounded-full bg-white text-nova-black hover:bg-slate-200 font-semibold text-center transition-colors">Get Started</a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="glass-card p-8 rounded-3xl reveal delay-200 border border-nova-border">
+                    <h3 class="text-xl font-semibold text-white mb-2">Enterprise</h3>
+                    <p class="text-slate-400 text-sm mb-6">Custom security and compliance.</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-white">Custom</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <svg class="w-5 h-5 text-nova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Unlimited everything
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <svg class="w-5 h-5 text-nova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> SSO & SAML
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-slate-300">
+                            <svg class="w-5 h-5 text-nova-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Dedicated success manager
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full py-3 rounded-full bg-white/5 hover:bg-white/10 text-white font-medium text-center transition-colors border border-nova-border">Contact Sales</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-32 relative z-10 border-t border-nova-border bg-nova-black">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">Frequently Asked Questions</h2>
+                <p class="text-slate-400">Everything you need to know about the product and billing.</p>
+            </div>
+
+            <div class="space-y-4 reveal delay-100">
+                <!-- FAQ Item 1 -->
+                <div class="glass-card border border-nova-border rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-medium text-white">How does the AI Agent work?</span>
+                        <svg class="w-5 h-5 text-slate-400 transform transition-transform duration-300 faq-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Our AI Agents are powered by advanced LLMs fine-tuned for task execution. You provide them with standard operating procedures in plain text, give them access to specific integrations (like email or your CRM), and they will autonomously execute tasks based on those rules when triggered.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card border border-nova-border rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-medium text-white">Can I integrate with my internal legacy tools?</span>
+                        <svg class="w-5 h-5 text-slate-400 transform transition-transform duration-300 faq-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Yes. NovaFlow provides a robust Custom API node. As long as your legacy system exposes a REST or GraphQL API, you can authenticate and connect it to your NovaFlow workspace. We also support standard Webhooks for incoming data.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card border border-nova-border rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-medium text-white">Is my data secure and private?</span>
+                        <svg class="w-5 h-5 text-slate-400 transform transition-transform duration-300 faq-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Absolutely. We are SOC2 Type II and GDPR compliant. Your workflow data is encrypted at rest and in transit. We do not use your proprietary data to train our foundational models. Enterprise plans include options for dedicated VPCs.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card border border-nova-border rounded-xl overflow-hidden">
+                    <button class="faq-btn w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none">
+                        <span class="font-medium text-white">What happens if I exceed my run limit?</span>
+                        <svg class="w-5 h-5 text-slate-400 transform transition-transform duration-300 faq-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                        Workflows will never stop abruptly. If you exceed your monthly run limit, you'll be charged a small overage fee per 1,000 runs, or you can choose to upgrade your plan seamlessly from the billing dashboard.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-24 relative z-10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="relative rounded-3xl overflow-hidden border border-nova-border p-12 text-center bg-nova-gray/50 reveal glass-card">
+                <div class="absolute inset-0 bg-gradient-to-br from-nova-primary/20 via-transparent to-nova-secondary/20 z-0"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready to scale your operations?</h2>
+                    <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">Join thousands of forward-thinking teams building the future of work on NovaFlow today.</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#" class="w-full sm:w-auto px-8 py-4 bg-white text-nova-black rounded-full font-bold hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                            Start Building for Free
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-nova-border bg-nova-black relative z-10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
+                
+                <div class="col-span-2 lg:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-6 h-6 rounded bg-gradient-to-br from-nova-secondary to-nova-primary"></div>
+                        <span class="text-xl font-bold tracking-tight text-white">NovaFlow</span>
+                    </a>
+                    <p class="text-slate-400 text-sm mb-6 max-w-xs">Automate your business processes with intelligent, scalable AI workflows.</p>
+                    
+                    <form class="flex gap-2" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Subscribe to newsletter" aria-label="Email for newsletter" class="bg-white/5 border border-nova-border rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-nova-primary w-full max-w-[200px]" required>
+                        <button type="submit" class="bg-nova-primary hover:bg-nova-primary/80 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors">Subscribe</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Integrations</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">API Reference</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Community</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-nova-primary transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-nova-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-slate-500 text-sm">© 2026 NovaFlow AI Inc. All rights reserved.</p>
+                <div class="flex items-center gap-4 text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors" aria-label="Twitter">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors" aria-label="GitHub">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
